@@ -36,6 +36,7 @@ data class EpisodeDto(
 @Serializable data class PageDto<T>(val items: List<T>, val page: Int, val size: Int, val total: Long)
 
 @Serializable data class ProgressRequest(val positionSec: Int, val completed: Boolean = false)
+@Serializable data class ProgressDto(val positionSec: Int, val completed: Boolean)
 
 @Serializable
 data class HistoryItemDto(

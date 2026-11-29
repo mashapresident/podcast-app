@@ -27,3 +27,5 @@ curl http://localhost:8080/health
 
 ## API
 Контракт — у `openapi.yaml` (відкрийте у Swagger Editor).
+
+Прогрес прослуховування можна зберігати через `PUT /api/v1/episodes/{id}/progress` і читати через `GET /api/v1/episodes/{id}/progress`. Для епізоду без запису прогресу повертається `positionSec: 0` та `completed: false`. Обидва маршрути потребують JWT.

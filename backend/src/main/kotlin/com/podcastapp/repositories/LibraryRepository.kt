@@ -10,6 +10,7 @@ import com.podcastapp.db.dbQuery
 import com.podcastapp.dto.EpisodeDto
 import com.podcastapp.dto.HistoryItemDto
 import com.podcastapp.dto.PodcastDto
+import com.podcastapp.dto.ProgressDto
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.SortOrder
 import org.jetbrains.exposed.sql.and
@@ -91,6 +92,17 @@ class LibraryRepository {
             }
         }
         Unit
+    }
+
+    suspend fun progress(user: UUID, episode: UUID): ProgressDto = dbQuery {
+        val row = ListeningProgress.selectAll().where {
+            (ListeningProgress.userId eq user) and (ListeningProgress.episodeId eq episode)
+        }.singleOrNull()
+        if (row == null) ProgressDto(positionSec = 0, completed = false)
+        else ProgressDto(
+            positionSec = row[ListeningProgress.positionSec],
+            completed = row[ListeningProgress.completed],
+        )
     }
 
     suspend fun history(user: UUID, page: Int, size: Int): Pair<List<HistoryItemDto>, Long> = dbQuery {

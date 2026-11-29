@@ -18,6 +18,7 @@ import org.testcontainers.containers.PostgreSQLContainer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import java.util.UUID
 
 /** Інтеграційні тести: потрібен запущений Docker (Testcontainers підніме PostgreSQL). */
 class ApiFlowTest {
@@ -73,6 +74,16 @@ class ApiFlowTest {
         val token = Json.parseToJsonElement(body).jsonObject["accessToken"]!!.jsonPrimitive.content
         val ok = client.get("/api/v1/me/subscriptions") { header(HttpHeaders.Authorization, "Bearer $token") }
         assertEquals(HttpStatusCode.OK, ok.status)
+    }
+
+    @Test fun progressRouteRejectsUnknownEpisode() = testApplication {
+        setup()
+        val body = register("progress@example.com").bodyAsText()
+        val token = Json.parseToJsonElement(body).jsonObject["accessToken"]!!.jsonPrimitive.content
+        val r = client.get("/api/v1/episodes/${UUID.randomUUID()}/progress") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.NotFound, r.status)
     }
 
     @Test fun publicCatalogReturnsPagedCategories() = testApplication {

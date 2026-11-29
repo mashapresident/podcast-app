@@ -49,6 +49,10 @@ fun Route.meRoutes(auth: AuthService, library: LibraryService, rss: RssImportSer
         call.respond(library.favorites(call.userId(), call.pageParam(), call.sizeParam()))
     }
 
+    get("/episodes/{id}/progress") {
+        call.respond(library.progress(call.userId(), call.uuidParam("id")))
+    }
+
     put("/episodes/{id}/progress") {
         val r = call.receive<ProgressRequest>()
         library.saveProgress(call.userId(), call.uuidParam("id"), r.positionSec, r.completed)
