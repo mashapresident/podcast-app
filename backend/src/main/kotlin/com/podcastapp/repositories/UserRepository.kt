@@ -8,6 +8,7 @@ import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
 import java.time.Instant
 import java.util.UUID
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 
 data class UserRow(val id: UUID, val email: String, val passwordHash: String, val displayName: String)
 

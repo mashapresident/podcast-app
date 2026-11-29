@@ -20,6 +20,7 @@ import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.update
 import java.time.Instant
 import java.util.UUID
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 
 class LibraryRepository {
 
