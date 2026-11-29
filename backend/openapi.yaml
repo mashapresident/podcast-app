@@ -130,6 +130,13 @@ paths:
       parameters: [ { $ref: '#/components/parameters/Id' } ]
       responses: { '204': { description: Прибрано } }
   /episodes/{id}/progress:
+    get:
+      security: [ { bearer: [] } ]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: "Поточна позиція; якщо запису немає — 0 та false", content: { application/json: { schema: { $ref: '#/components/schemas/Progress' } } } }
+        '401': { description: Немає токена }
+        '404': { description: Епізод не знайдено }
     put:
       security: [ { bearer: [] } ]
       parameters: [ { $ref: '#/components/parameters/Id' } ]

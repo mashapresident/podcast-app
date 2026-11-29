@@ -14,6 +14,7 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
 import java.util.UUID
+import io.ktor.server.application.call
 
 fun Application.configureRouting(
     auth: AuthService,

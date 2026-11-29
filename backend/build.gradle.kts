@@ -7,6 +7,9 @@ plugins {
 group = "com.podcastapp"
 version = "1.0.0"
 
+tasks.test {
+    systemProperty("api.version", "1.44")
+}
 application { mainClass.set("com.podcastapp.ApplicationKt") }
 
 repositories { mavenCentral() }
@@ -43,7 +46,7 @@ dependencies {
 
     testImplementation("io.ktor:ktor-server-tests-jvm:$ktor")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:1.9.24")
-    testImplementation("org.testcontainers:postgresql:1.19.8")
+    testImplementation("org.testcontainers:postgresql:1.20.4")
 }
 
 kotlin { jvmToolchain(17) }

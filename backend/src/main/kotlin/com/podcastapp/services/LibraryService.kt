@@ -4,6 +4,7 @@ import com.podcastapp.dto.EpisodeDto
 import com.podcastapp.dto.HistoryItemDto
 import com.podcastapp.dto.PageDto
 import com.podcastapp.dto.PodcastDto
+import com.podcastapp.dto.ProgressDto
 import com.podcastapp.errors.ValidationException
 import com.podcastapp.repositories.LibraryRepository
 import java.util.UUID
@@ -38,6 +39,11 @@ class LibraryService(private val library: LibraryRepository, private val catalog
         if (positionSec < 0) throw ValidationException("Позиція не може бути від'ємною")
         catalog.episode(episode)
         library.saveProgress(user, episode, positionSec, completed)
+    }
+
+    suspend fun progress(user: UUID, episode: UUID): ProgressDto {
+        catalog.episode(episode)
+        return library.progress(user, episode)
     }
 
     suspend fun history(user: UUID, page: Int, size: Int): PageDto<HistoryItemDto> {
