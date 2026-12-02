@@ -43,6 +43,8 @@ interface PodcastApi {
         @Query("page") page: Int, @Query("size") size: Int,
     ): PageDto<EpisodeDto>
 
+    @GET("episodes/{id}/progress") suspend fun progress(@Path("id") id: String): ProgressDto
+
     @PUT("episodes/{id}/progress") suspend fun saveProgress(
         @Path("id") id: String, @Body body: ProgressRequest,
     )

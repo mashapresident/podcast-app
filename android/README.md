@@ -22,4 +22,4 @@ curl -X POST http://localhost:8080/api/v1/podcasts/import \
 
 ## Архітектура
 UI (Compose) → ViewModel (StateFlow) → Repository (мережа + Room-кеш) → Retrofit/Room/DataStore.
-Плеєр — `PlaybackService` (Media3) + `PlayerController`.
+Плеєр — `PlaybackService` (Media3) + `PlayerController`. Перед стартом епізоду застосунок використовує локальну позицію Room, а за її відсутності отримує прогрес із `GET /episodes/{id}/progress`; під час відтворення локально зберігає позицію та надсилає її на сервер через `PUT`.

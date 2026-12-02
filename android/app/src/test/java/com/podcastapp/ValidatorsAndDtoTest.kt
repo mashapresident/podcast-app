@@ -2,6 +2,7 @@ package com.podcastapp
 
 import com.podcastapp.data.remote.PageDto
 import com.podcastapp.data.remote.PodcastDto
+import com.podcastapp.data.remote.ProgressDto
 import com.podcastapp.data.repository.Validators
 import com.podcastapp.ui.common.formatTime
 import kotlinx.serialization.json.Json
@@ -29,6 +30,12 @@ class ValidatorsAndDtoTest {
         assertEquals(1, page.items.size)
         assertEquals("T", page.items[0].title)
         assertEquals(null, page.items[0].coverUrl)
+    }
+
+    @Test fun parsesListeningProgress() {
+        val progress = Json.decodeFromString<ProgressDto>("""{"positionSec":123,"completed":false}""")
+        assertEquals(123, progress.positionSec)
+        assertFalse(progress.completed)
     }
 
     @Test fun formatsTime() {
