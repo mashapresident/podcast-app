@@ -90,7 +90,7 @@ class PlayerController @Inject constructor(
         scope.launch {
             val c = controller()
             if (_state.value.episode?.id == episode.id) { c.play(); return@launch }
-            val startMs = library.localPositionSec(episode.id) * 1000L
+            val startMs = library.playbackPositionSec(episode.id) * 1000L
             val item = MediaItem.Builder()
                 .setMediaId(episode.id)
                 .setUri(episode.audioUrl)

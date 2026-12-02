@@ -128,7 +128,22 @@ class LibraryRepository @Inject constructor(private val api: PodcastApi, private
     suspend fun favorite(id: String) { api.favorite(id); db.cacheDao().delete("favorites") }
     suspend fun unfavorite(id: String) { api.unfavorite(id); db.cacheDao().delete("favorites") }
 
-    suspend fun localPositionSec(episodeId: String): Int = db.progressDao().get(episodeId)?.positionSec ?: 0
+    /** Локальна позиція має пріоритет; якщо її немає, відновлюємо прогрес із сервера. */
+    suspend fun playbackPositionSec(episodeId: String): Int {
+        val local = db.progressDao().get(episodeId)
+        if (local != null) return local.positionSec
+        return try {
+            val remote = api.progress(episodeId)
+            db.progressDao().put(
+                ProgressEntity(episodeId, remote.positionSec, System.currentTimeMillis())
+            )
+            remote.positionSec
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            0
+        }
+    }
 
     /** Зберігає позицію локально завжди, а на сервер — за можливості. */
     suspend fun saveProgress(episodeId: String, positionSec: Int, completed: Boolean) {
